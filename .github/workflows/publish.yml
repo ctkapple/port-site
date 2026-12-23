@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.retry.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -38,7 +38,25 @@ jobs:
         with:
           path: _site
           retention-days: 1
+      # GitHub can take a moment to list a new upload, and publishing fails if it
+      # looks too soon. Wait for it, then allow one more try.
+      - name: Wait for the upload
+        run: |
+          for attempt in $(seq 1 12); do
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" --jq '.total_count' | grep -qv '^0$' && break
+            sleep 5
+          done
+          sleep 10
+        env:
+          GH_TOKEN: ${{ github.token }}
       - id: deploy
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+      - name: Pause before retrying
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 30
+      - id: retry
+        if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v5
       # Anyone signed in to GitHub could download the unlocked copy, so remove it.
       - name: Remove the build copy
