@@ -1,0 +1,49 @@
+name: Publish site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Build
+        run: node tools/archive.mjs build _site
+        env:
+          ARCHIVE_KEY: ${{ secrets.ARCHIVE_KEY }}
+      - uses: actions/configure-pages@v6
+      - id: upload
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+          retention-days: 1
+      - id: deploy
+        uses: actions/deploy-pages@v5
+      # Anyone signed in to GitHub could download the unlocked copy, so remove it.
+      - name: Remove the build copy
+        if: always() && steps.upload.outputs.artifact_id
+        run: gh api -X DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT: ${{ steps.upload.outputs.artifact_id }}

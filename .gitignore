@@ -1,0 +1,21 @@
+# Working docs — design guide, notes, drafts. Local only.
+_internal/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors / local tooling
+.vscode/
+.idea/
+.claude/
+*.swp
+
+# In case build tooling gets added later
+node_modules/
+
+# Readable archive source. Only the encrypted copy in archive/ is committed.
+/Family/
+/_site/
+debug.log

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>
+  // GitHub Pages resolves paths case-sensitively. Keep shared archive links intact.
+  if (/^\/family(?:\/(?:index\.html)?)?$/i.test(location.pathname) &&
+      location.pathname !== '/Family/') {
+    location.replace('/Family/' + location.search + location.hash);
+  }
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found — William Dooling</title>
+<meta name="description" content="That page doesn't exist.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<!-- Fonts are self-hosted; @font-face lives in styles.css. Preloaded because a
+     font declared inside a stylesheet is discovered a round trip late, and
+     `crossorigin` is mandatory even same-origin — fonts fetch in CORS mode.
+     See index.html for the full reasoning. -->
+<link rel="preload" as="font" type="font/woff2" crossorigin
+      href="/assets/fonts/quicksand-latin.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin
+      href="/assets/fonts/inter-latin.woff2">
+
+<link rel="stylesheet" href="/assets/styles.css?v=a22">
+
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="notfound">
+  <h1>404</h1>
+  <p>That page doesn't exist.</p>
+  <p><a href="/" data-prefetch>Back to the homepage</a></p>
+
+  <script src="/assets/main.js?v=a21"></script>
+</body>
+</html>

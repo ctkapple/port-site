@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bevfantasy — William Dooling</title>
+<meta name="description" content="Designing a fantasy football record book and engagement engine for a real league of sixteen friends.">
+<link rel="canonical" href="https://www.williamdooling.com/work/bevfantasy/">
+<meta name="theme-color" content="#0A0A0A">
+
+<meta property="og:title" content="bevfantasy — William Dooling">
+<meta property="og:description" content="Designing a fantasy football record book and engagement engine for a real league of sixteen friends.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.williamdooling.com/work/bevfantasy/">
+<meta property="og:image" content="https://www.williamdooling.com/assets/img/og-card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<!-- Fonts are self-hosted; @font-face lives in styles.css. Preloaded because a
+     font declared inside a stylesheet is discovered a round trip late, and
+     `crossorigin` is mandatory even same-origin — fonts fetch in CORS mode.
+     See index.html for the full reasoning. -->
+<link rel="preload" as="font" type="font/woff2" crossorigin
+      href="../../assets/fonts/quicksand-latin.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin
+      href="../../assets/fonts/inter-latin.woff2">
+
+<link rel="stylesheet" href="../../assets/styles.css?v=a31">
+
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="case theme-bev">
+
+<div class="case-wrap case-wrap--wide">
+
+  <nav class="case-nav" aria-label="Breadcrumb">
+    <a class="case-back" href="../../" data-prefetch><span aria-hidden="true">←</span> Back</a>
+    <div class="case-nav__right">
+      <p class="micro">01 / 02</p>
+      <a class="case-nav__next" href="../into-the-storm/" data-prefetch aria-label="Next case study: Into the Storm">
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </nav>
+
+  <header class="case-head">
+    <div class="case-head__copy">
+      <div class="bev-lockup">
+        <h1 class="bev-title">
+          <img class="bev-mark" src="../../assets/img/bev-logo.webp" width="900" height="864"
+               alt="Bev Fantasy">
+        </h1>
+      </div>
+      <p class="case-eyebrow">Case Study</p>
+      <p class="case-sub">
+        A historical record book and engagement engine for three fantasy
+        football leagues I run. It holds every season in league history and
+        gives sixteen old friends, former teammates, and rivals across eight
+        states a reason to keep the trash talk flowing all year.
+      </p>
+
+      <hr class="rule case-rule">
+
+      <dl class="case-facts">
+        <div class="case-fact"><dt>Role</dt><dd>Design, Develop, Maintain</dd></div>
+        <div class="case-fact">
+          <dt>Status</dt>
+          <dd>Live -
+            <a class="case-fact__live" href="https://bevfantasy.com"
+               target="_blank" rel="noopener">BevFantasy.com</a>
+          </dd>
+        </div>
+        <div class="case-fact"><dt>Timeline</dt><dd>3 years, on and off</dd></div>
+      </dl>
+    </div>
+  </header>
+
+  <main class="case-body">
+
+    <figure class="bev-hero" data-reveal>
+      <button type="button" class="bev-shot bev-shot--trigger" aria-label="View full size"
+              data-lightbox-caption="The league home screen. Five years of banners raised, career wins stacked underneath, and an open poll announcing itself across the top of every page.">
+        <img src="../../assets/img/bev-banner.webp" width="2000" height="1125"
+             alt="The bevfantasy league page: a dark orange-accented site showing five years of championship banners above a chart of every manager's career wins, with a live poll bar across the top">
+      </button>
+      <figcaption>Five seasons of the keeper league, with an open ballot pushing itself into view.</figcaption>
+    </figure>
+
+    <!-- The problem and the constraint answer each other, so they run as a
+         spread rather than one after the other. -->
+    <div class="bev-intro" data-reveal>
+      <div class="bev-intro__col">
+        <h2>Fantasy leagues are competitive group chats</h2>
+
+        <p>
+          Fantasy football is the thing that kept sixteen friends talking after
+          everyone began to scatter across the country, and it is now, besides
+          weddings, the only reliable way to get everyone in the same room.
+        </p>
+
+        <p>
+          The problem is that a fantasy platform is built around the season you
+          are currently in. It is not built to be a filing cabinet or to keep a
+          group chat active year-round. Once a season ends, group chat activity
+          dies down as we return to the mundanity of adult life. Records,
+          rivalries, the trade everybody still argues about, all of it survives
+          in the memory of whoever tells the story loudest and least accurately.
+        </p>
+
+      </div>
+
+      <div class="bev-intro__col">
+        <h2 class="bar-white">Optimized for Being Shared</h2>
+
+        <p>
+          I optimized for things worth screenshotting. Every feature had to
+          survive one test before I built it: Would somebody paste this into the
+          group chat to make fun of a friend?
+        </p>
+
+        <p>
+          Feedback from the league shaped nearly every feature: what people
+          wanted to see, how they expected it to work, and what was not worth
+          keeping. That process turned the site into a frequently used league
+          repository, visited not only by league members but by their friends
+          and families.
+        </p>
+      </div>
+    </div>
+
+    <dl class="bev-stats" data-reveal>
+      <div class="bev-stat"><dt>3</dt><dd>leagues on one codebase</dd></div>
+      <div class="bev-stat"><dt>5</dt><dd>seasons of history</dd></div>
+      <div class="bev-stat"><dt>16</dt><dd>people, across 8 states</dd></div>
+      <div class="bev-stat"><dt>100+</dt><dd>trades, filterable</dd></div>
+    </dl>
+
+    <div class="case-tabs" role="tablist" aria-label="Case study acts">
+      <button type="button" class="case-tab" id="tab-record" role="tab"
+              aria-selected="true" aria-controls="panel-record" data-tab="record">The Record</button>
+      <button type="button" class="case-tab" id="tab-engine" role="tab"
+              aria-selected="false" aria-controls="panel-engine" tabindex="-1" data-tab="engine">The Engine</button>
+      <button type="button" class="case-tab" id="tab-evolution" role="tab"
+              aria-selected="false" aria-controls="panel-evolution" tabindex="-1" data-tab="evolution">The Evolution</button>
+    </div>
+
+    <!-- ================= Act I ================= -->
+    <div class="case-panel" id="panel-record" role="tabpanel" aria-labelledby="tab-record">
+
+    <div class="bev-act" data-reveal>
+      <p class="bev-act__eyebrow">Act one</p>
+      <h2 class="bev-act__title">The record</h2>
+      <p class="bev-act__note">
+        A full ledger of the entire league history, somewhere it can be found
+        and argued about.
+      </p>
+    </div>
+
+    <!-- Earnings -->
+    <section class="bev-scene bev-scene--money">
+      <div class="bev-scene__media bev-money-media" data-reveal>
+        <button type="button" class="bev-shot bev-shot--trigger" aria-label="View full size"
+                data-lightbox-caption="The earnings exchange. A lifetime equity curve across all three leagues, with a live ticker tape of every manager's winnings above it.">
+          <img src="../../assets/img/bev-earnings.webp" width="2000" height="1125"
+               alt="A line chart titled Lifetime Equity Curve tracking each manager's cumulative winnings from 2021 to 2025, with a scrolling ticker of stock-style symbols above it">
+        </button>
+
+        <div class="bev-money-media__chats">
+          <button type="button" class="bev-shot bev-shot--trigger" aria-label="View full size"
+                  data-lightbox-caption="What happened after I won the 2025 championship by 2 points.">
+            <img src="../../assets/img/bev-chat-earnings-crop.webp" width="1330" height="1182"
+                alt="A cropped group chat exchange calling for $WILL to be sold immediately because of bad fundamentals and a high P/E ratio">
+          </button>
+          <figure>
+            <button type="button" class="bev-shot bev-shot--trigger" aria-label="View full size"
+                    data-lightbox-caption="The equity curve immediately becoming group chat ammunition.">
+              <img src="../../assets/img/bev-proof-earnings.webp" width="852" height="1846"
+                  alt="A privacy-edited group chat debating a preseason performance above a screenshot of the Lifetime Equity Curve">
+            </button>
+            <figcaption>The equity curve immediately became group chat ammunition.</figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="bev-scene__copy" data-reveal>
+        <h2>Money, in the language they already speak</h2>
+        <p>
+          Most of the league members work in finance. So instead of another
+          standings table, everyone got a ticker. The earnings page is modeled
+          after an exchange, a scrolling tape of the most recent year's
+          results, a lifetime graph showing earnings, and a detailed ledger of
+          every financial transaction for full transparency.
+        </p>
+        <p class="bev-scene__proof">
+          The ledger runs back to 2021 and nets <b>every buy-in ever paid</b>,
+          which is the number most of them would rather not look at. Mine is
+          <span class="bev-will">$WILL</span>, and you'll notice it's at the
+          top.
+        </p>
+      </div>
+    </section>
+
+    <!-- Trades -->
+    <section class="bev-scene bev-scene--trades">
+      <div class="bev-scene__media bev-trade-phones" data-reveal>
+        <div class="bev-trade-phones__phone">
+          <button type="button" class="bev-shot bev-shot--trigger" aria-label="View full size"
+                  data-lightbox-caption="The filter bar on a phone, where the chips wrap into rows and stay reachable with a thumb.">
+            <img src="../../assets/img/bev-m-trades.webp" width="840" height="1760"
+                 alt="The trade filter bar on a phone, with season and position chips wrapped into rows above the results">
+          </button>
+        </div>
+        <figure class="bev-trade-phones__chat">
+          <button type="button" class="bev-shot bev-shot--trigger" aria-label="View full size"
+                  data-lightbox-caption="Four years later, the trade was still being called a fleece.">
+            <img src="../../assets/img/bev-proof-trades.webp" width="862" height="1825"
+                 alt="A privacy-edited group chat calling an old trade a fleece above a Bev Fantasy standings screenshot">
+          </button>
+          <figcaption>Four years later, the trade was still being called a fleece.</figcaption>
+        </figure>
+      </div>
+      <div class="bev-scene__copy" data-reveal>
+        <h2 class="bar-white">Every Trade, Easily Findable</h2>
+        <p class="bev-scene__dek">
+          Every time a trade goes down, the whole league calls it a fleece,
+          regardless of what it contains. Down the road, I want to add a Fleece
+          Score so every trade carries a rating for just how lopsided it was.
+        </p>
+        <p>
+          Trades are the best content a league produces and the hardest thing to
+          pull up in an instant. Every trade argument in our group chat starts
+          the same way, with somebody reconstructing a deal from memory and
+          getting the details horribly wrong.
+        </p>
+        <p>
+          Initially, I pulled in all trades, from most recent to oldest,
+          separated by year, and figured folks could ctrl+F to find the trade
+          they were looking for. Despite using it myself to locate a few
+          trades, it didn't see much use until I got feedback from a few users
+          and added the filter bar.
+        </p>
+        <p>
+          What people wanted this tool to solve was not seeing a list of every
+          trade, but answering the important questions, like "how many times
+          have I fleeced Adam?"
+        </p>
+      </div>
+    </section>
+
+    <!-- Head to head -->
+    <section class="bev-scene bev-scene--ammunition">
+      <div class="bev-scene__copy" data-reveal>
+        <h2>Ammunition</h2>
+        <p>
+          Head to head gets screenshotted more than anything else on the site.
+          It was also the first and least sophisticated thing I built.
+          Unsurprisingly, I built it to settle an argument.
+        </p>
+        <div class="bev-pair bev-ammunition-shots" data-reveal>
+          <button type="button" class="bev-shot bev-shot--trigger" aria-label="View full size"
+                  data-lightbox-caption="Head to head. Two faces picked from a grid produce an all-time record, the closest game the two have played, and the player who has done the most damage.">
+            <img src="../../assets/img/bev-h2h-wide.webp" width="2000" height="1125"
+                 alt="A head-to-head comparison showing two managers' portraits either side of a 4-2 all-time record, with total points, biggest blowout and a Certified Hater stat beneath each">
+          </button>
+          <div class="bev-pair__phone">
+            <button type="button" class="bev-shot bev-shot--trigger" aria-label="View full size"
+                    data-lightbox-caption="The same matchup on a phone. This is the screen that ends up in the group chat.">
+              <img src="../../assets/img/bev-m-h2h.webp" width="840" height="1760"
+                   alt="The head-to-head result on a phone, with one manager's card and stats filling the screen">
+            </button>
+          </div>
+        </div>
+        <p>
+          What people came for is discovering the interesting matchups.
+          Finding out you're undefeated in a rivalry going back six years, or
+          that you've only beaten someone once, is a delight. It also surfaces
+          the closest game the two of them have ever played, and a stat I
+          called Certified Hater: the player on the other roster who has
+          personally scored the most points against you. I built it to prove
+          Kyren Williams had a grudge against me, and instead found out,
+          embarrassingly, that Justin Fields is my true archenemy.
+        </p>
+        <p class="bev-scene__proof">
+          Now you can ensure pre-game trash talk is backed by verified data,
+          which makes it all the more delicious.
+        </p>
+      </div>
+    </section>
+
+      <button type="button" class="case-panel-next" data-next-tab="tab-engine">
+        <span class="micro">Next section</span>
+        <span>The Engine</span>
+        <span aria-hidden="true">→</span>
+      </button>
+
+    </div>
+
+    <!-- ================= Act II ================= -->
+    <div class="case-panel" id="panel-engine" role="tabpanel" aria-labelledby="tab-engine" hidden>
+
+    <div class="bev-act" data-reveal>
+      <p class="bev-act__eyebrow">Act two</p>
+      <h2 class="bev-act__title">The engine</h2>
+      <p class="bev-act__note">
+        Driving engagement through product design, one checked out member at a
+        time.
+      </p>
+    </div>
+
+    <!-- AP Poll -->
+    <section class="bev-scene bev-scene--flip bev-scene--poll">
+      <div class="bev-scene__media bev-poll-media" data-reveal>
+        <button type="button" class="bev-shot bev-shot--trigger" aria-label="View full size"
+                data-lightbox-caption="The ballot. Drag to rank all fourteen teams, with the roster of whichever team you are weighing open beside it.">
+          <img src="../../assets/img/bev-ballot.webp" width="2000" height="1125"
+               alt="A drag-to-rank ballot listing fourteen teams in order, beside a Team Snapshot panel showing the selected team's top five projected players">
+        </button>
+        <div class="bev-poll-feedback" data-reveal>
+          <figure class="bev-note-shot">
+            <button type="button" class="bev-shot bev-shot--trigger" aria-label="View full size"
+                    data-lightbox-caption="The first reaction: too much on screen at once, and a suggestion to publish only a top seven the way college football does.">
+              <img src="../../assets/img/bev-chat-poll.webp" width="820" height="723"
+                   alt="A chat thread reviewing the poll: too much going on in the screenshot, and a suggestion to publish only a top seven the way college football does">
+            </button>
+          </figure>
+          <figure class="bev-note-shot">
+            <button type="button" class="bev-shot bev-shot--trigger" aria-label="View full size"
+                    data-lightbox-caption="The second catch: the ballot counter read 1 of 14 for a league that actually has sixteen people.">
+              <img src="../../assets/img/fantasy trash talk/ap poll feedback 2.webp" width="857" height="1280"
+                   alt="A chat thread praising the ballot interface, then noting the counter reads 1 of 14 votes cast when the league has sixteen team members across fourteen teams">
+            </button>
+          </figure>
+        </div>
+      </div>
+      <div class="bev-scene__copy" data-reveal>
+        <h2 class="bar-white">Manufacturing an event</h2>
+        <p>
+          College football has a ritual. The AP Poll drops, and for the next 24
+          hours everyone argues about it. Fantasy has no equivalent. That is
+          especially true in dynasty leagues, where roster construction can
+          make some managers' seasons feel decided before Week 1. We used to
+          rely on automated power rankings. They had their merits, but the real
+          breakthrough was letting the league vote.
+        </p>
+        <p>
+          Every manager ranks all fourteen teams, ballots close,
+          and the poll publishes with movement arrows against the previous one.
+          Ranking fourteen teams is genuinely tedious, though, and a ritual
+          nobody finishes is not a ritual. Three things fixed completion.
+        </p>
+        <ul class="bev-feature-list">
+          <li>The ballot uses drag-to-rank and works smoothly with a thumb,
+              because it usually gets filled out on a couch or on the toilet.</li>
+          <li>Selecting or hovering a team opens a quick preview beside the
+              ballot, so ranking stays painless instead of forcing a trip off
+              the page to check a roster and lose focus.</li>
+          <li>An open poll announces itself across every page, showing how many
+              ballots are in and linking directly to the ballot.</li>
+        </ul>
+        <p>
+          None of that was right the first time. Before the poll went to the league
+          I put the build in front of a handful of the die-hards, the people who
+          would use it every week, and let them pull it apart.
+        </p>
+
+        <p>
+          Too much on screen at once, came back one reply, and why not publish a
+          top seven the way college football does. Someone else caught that the
+          ballot counter read 1 of 14 when the league has fourteen teams but
+          sixteen people, because two franchises are co-owned. Both went in. The
+          published poll is a top seven now, sitting under the full chart rather
+          than replacing it, and the counter reads out of sixteen.
+        </p>
+
+        <p class="bev-scene__proof">
+          The bar is dismissible and remembers that you dismissed it. Showing
+          <b>the count rather than the deadline</b> is what moved the needle,
+          because nobody wants to be the last one in.
+        </p>
+      </div>
+    </section>
+
+    <!-- Keeper assistant -->
+    <section class="bev-scene bev-scene--keepers">
+      <div class="bev-scene__media bev-pair" data-reveal>
+        <button type="button" class="bev-shot bev-shot--trigger" aria-label="View full size"
+                data-lightbox-caption="The Keeper Assistant. Every player on a roster with their cost basis, what they would cost to keep, how long they have been kept, and whether they are eligible at all.">
+          <img src="../../assets/img/bev-keepers.webp" width="2000" height="1125"
+               alt="A keeper eligibility table listing players with cost basis, keeper round if kept, consecutive years kept, and a green tick or red cross for eligibility">
+        </button>
+        <div class="bev-pair__phone">
+          <button type="button" class="bev-shot bev-shot--trigger" aria-label="View full size"
+                  data-lightbox-caption="The same table on a phone, scrolled to the rules it is computing against.">
+            <img src="../../assets/img/bev-m-keepers.webp" width="840" height="1760"
+                 alt="The keeper table on a phone, with the league's written keeper rules below it">
+          </button>
+        </div>
+      </div>
+      <div class="bev-scene__copy" data-reveal>
+        <h2>Reengaging the people who tuned out</h2>
+        <p>
+          Every league contains members with varying levels of fantasy
+          enthusiasm. Our leagues are no different: in keeper, we had several
+          managers who went four years without ever setting their keepers
+          before the draft.
+        </p>
+        <p>
+          The easy read would be that they did not care, but the real reason was
+          simpler and more fixable. The keeper rules are eight accumulated bylaws
+          covering cost basis, consecutive year limits, undrafted players priced
+          off end-of-season ADP, and what happens when you do not hold the pick
+          you need. Working out whether you were even allowed to keep someone
+          took twenty minutes, and there was still a decent chance of being
+          wrong.
+        </p>
+        <p>
+          The Keeper Assistant reads your roster and answers the question. Pick
+          your team and it shows every player you own with their cost basis, the
+          round they would cost next year, how many consecutive years they have
+          already been kept, and a plain yes or no for keeper eligibility.
+        </p>
+        <p class="bev-scene__proof">
+          Every manager set full keepers for the first time in league history
+          the year it rolled out. It's the only feature I've shipped where I
+          could name who it was for <b>before I wrote a line of it</b>.
+        </p>
+      </div>
+    </section>
+
+      <button type="button" class="case-panel-next" data-next-tab="tab-evolution">
+        <span class="micro">Next section</span>
+        <span>The Evolution</span>
+        <span aria-hidden="true">→</span>
+      </button>
+
+    </div>
+
+    <!-- ================= Act III ================= -->
+    <div class="case-panel" id="panel-evolution" role="tabpanel" aria-labelledby="tab-evolution" hidden>
+
+    <div class="bev-act bev-act--evolution" data-reveal>
+      <div class="bev-act__copy">
+        <p class="bev-act__eyebrow">Act three</p>
+        <h2 class="bev-act__title">The Evolution</h2>
+        <p class="bev-act__note">
+          How the site went from a blog nobody opened to something we can't
+          imagine playing without.
+        </p>
+      </div>
+      <img class="bev-act__mark" src="../../assets/img/bev-logo.webp" width="900" height="864"
+           alt="" aria-hidden="true">
+    </div>
+
+    <div class="bev-mark-row" data-reveal>
+      <div class="bev-mark-row__copy">
+        <h2>The mark</h2>
+
+        <p>
+          The Bev Fantasy wordmark was designed by
+          <a class="bev-link" href="https://pcoluntino.com/portfolio/" target="_blank" rel="noopener">Peter Coluntino</a>,
+          a graphic designer, friend, and league mate. The brief I gave him was a
+          mockup I had thrown together myself, pictured here: our old high
+          school panther, the word FANTASY in a typeface I would rather not
+          defend, and an offer, or really a plea, to ignore all of it.
+        </p>
+
+        <p>
+          When I work with artists, I prefer to let them cook, then respond to the
+          work in front of me with clear, actionable feedback. I usually begin with
+          a strong vision, but visions are never brought to life alone. The more
+          people who bring their passion and ideas to a project, even when those
+          differ from my original vision, the stronger the result. The most
+          effective way to deliver quality results is through friendly, passionate
+          collaboration with talented people.
+        </p>
+      </div>
+
+      <ul class="bev-mark-media">
+        <li>
+          <button type="button" class="bev-shot bev-shot--trigger" aria-label="View full size"
+                  data-lightbox-caption="The brief: a mockup made out of the high school logo, and the two questions that came back.">
+            <img src="../../assets/img/bev-logo-brief.webp" width="760" height="1257"
+                 alt="A chat thread containing a rough logo mockup built from a high school panther crest, and questions about whether the mark should be a banner and whether it is for mobile or desktop">
+          </button>
+        </li>
+        <li>
+          <button type="button" class="bev-shot bev-shot--trigger" aria-label="View full size"
+                  data-lightbox-caption="What came back a day later, sent over with a note that it still needed work.">
+            <img src="../../assets/img/bev-logo-first.webp" width="760" height="1209"
+                 alt="A chat thread showing a photo of a screen with the first BEV Fantasy lightning logo concept open in Adobe Illustrator">
+          </button>
+        </li>
+      </ul>
+    </div>
+
+    <div class="bev-history-row" data-reveal>
+      <div class="bev-history-row__media">
+        <figure>
+          <button type="button" class="bev-shot bev-shot--trigger" aria-label="View full size"
+                  data-lightbox-caption="The power rankings, run out of an ugly spreadsheet before the site could compute anything itself.">
+            <img src="../../assets/img/fantasy trash talk/og power rankings throwback.png" width="1192" height="781"
+                 alt="A janky spreadsheet titled Power Rankings, manually ranking ten fantasy teams by two different formulas and averaging them">
+          </button>
+          <figcaption>The power rankings, run out of an <em>ugly</em> spreadsheet before the site could compute anything itself.</figcaption>
+        </figure>
+
+        <figure class="bev-evolution bev-evolution--tight">
+          <button type="button" class="bev-shot bev-shot--trigger" aria-label="View full size"
+                  data-lightbox-caption="The first version of the league site. Mostly a blog, rarely visited, and lacking anything you'd call advanced stats, outside a few screenshots of my janky Excel power rankings.">
+            <img src="../../assets/img/bev-old-site-crop.webp" width="1593" height="849"
+                 alt="The original 2021 Bev Keeper fantasy football site, showing a simple blog post layout">
+          </button>
+          <figcaption>The first version of the league site. Mostly a blog, rarely visited, and lacking anything you'd call advanced stats, outside a few screenshots of my janky Excel power rankings.</figcaption>
+        </figure>
+      </div>
+
+      <div class="bev-history-row__copy">
+        <h2 class="bar-white">How far it's come</h2>
+
+        <p>
+          Before Bev Fantasy, we had several other fantasy leagues throughout our
+          childhood on various platforms but no dedicated site. I started the
+          keeper league in 2021, moved to Sleeper, and built the original site
+          that same year using a free hosting
+          service. In 2023 (after winning and wanting to use some of the pot to
+          invest back in the league with an official domain), I built the first
+          version of BevFantasy.com and have been iterating on it ever since.
+        </p>
+
+        <p>
+          The site now refreshes from Sleeper's API every night, so its history
+          and transaction log stay current without anyone maintaining them.
+          Three leagues share one codebase, and adding a fourth takes one
+          config file.
+        </p>
+
+        <p>
+          The blogs were fun to write, but the time and energy to write them
+          evaporated as I got older. Automated stat tracking, convenient
+          tooling, and visually interesting and useful graphs have done a much
+          better job of keeping engagement high without giving me arthritis.
+        </p>
+      </div>
+    </div>
+
+    <div class="bev-next">
+      <h2>What's next</h2>
+
+      <p>
+        There's a running list of future feature ideas from the league and me.
+        The leading candidate is a legacy section: pulling in as much league
+        history as I can recover from old platforms and past seasons to fill
+        out our metrics even further. I've also thought about open-sourcing a
+        templated version of the site, with walkthroughs for other leagues to
+        run their own.
+      </p>
+
+      <p>
+        We're also experimenting with a new guillotine league side pot this
+        year, so I'll be adding some special features for that once it gets
+        going. My paramount priority this year, however, is defending my
+        title 😤
+      </p>
+    </div>
+
+    </div>
+
+  </main>
+</div>
+
+<div class="lightbox" aria-hidden="true">
+  <div class="lightbox__backdrop" data-lightbox-close></div>
+  <div class="lightbox__panel" role="dialog" aria-modal="true" aria-label="Screenshot, full size">
+    <button type="button" class="lightbox__close" data-lightbox-close aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <button type="button" class="lightbox__nav lightbox__nav--prev" aria-label="Previous">
+      <svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="lightbox__stage">
+      <img class="lightbox__img" src="" alt="">
+    </div>
+    <p class="lightbox__caption"></p>
+    <button type="button" class="lightbox__nav lightbox__nav--next" aria-label="Next">
+      <svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+</div>
+
+<footer class="case-foot">
+  <a class="case-next" href="../into-the-storm/" data-prefetch
+     style="--next-accent: var(--storm);">
+    <div>
+      <p class="micro case-next__label">Next project</p>
+      <p class="case-next__name">Into the Storm</p>
+    </div>
+    <span class="case-next__arrow" aria-hidden="true">→</span>
+  </a>
+
+  <nav class="contact" aria-label="Contact">
+    <button class="contact__copy" type="button"
+            data-copy="william.dooling@outlook.com" data-copy-status="foot-status">
+      <span class="contact__copy-label">Email</span>
+      <span class="contact__copy-done" data-copy-done aria-hidden="true">Copied</span>
+    </button>
+    <a href="https://www.linkedin.com/in/wgd/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a href="../../about/" data-prefetch>About</a>
+    <p class="contact__status" id="foot-status" role="status" aria-live="polite"></p>
+  </nav>
+</footer>
+
+<script src="../../assets/main.js?v=a26"></script>
+</body>
+</html>

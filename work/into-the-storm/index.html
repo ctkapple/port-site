@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Into the Storm — William Dooling</title>
+<meta name="description" content="A solo-developed roguelite deckbuilder that grew from a learning project toward a commercial release.">
+<link rel="canonical" href="https://www.williamdooling.com/work/into-the-storm/">
+<meta name="theme-color" content="#0A0A0A">
+
+<meta property="og:title" content="Into the Storm — William Dooling">
+<meta property="og:description" content="A solo-developed roguelite deckbuilder that grew from a learning project toward a commercial release.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.williamdooling.com/work/into-the-storm/">
+<meta property="og:image" content="https://www.williamdooling.com/assets/img/its-og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<!-- Fonts are self-hosted; @font-face lives in styles.css. Preloaded because a
+     font declared inside a stylesheet is discovered a round trip late, and
+     `crossorigin` is mandatory even same-origin — fonts fetch in CORS mode.
+     See index.html for the full reasoning. -->
+<link rel="preload" as="font" type="font/woff2" crossorigin
+      href="../../assets/fonts/quicksand-latin.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin
+      href="../../assets/fonts/inter-latin.woff2">
+
+<link rel="stylesheet" href="../../assets/styles.css?v=a33">
+
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="case theme-storm">
+
+<div class="case-wrap case-wrap--wide">
+
+  <nav class="case-nav" aria-label="Breadcrumb">
+    <a class="case-back" href="../../" data-prefetch><span aria-hidden="true">←</span> Back</a>
+    <div class="case-nav__right">
+      <p class="micro">02 / 02</p>
+      <a class="case-nav__next" href="../bevfantasy/" data-prefetch aria-label="Next case study: Bev Fantasy">
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </nav>
+
+  <header class="case-head">
+    <span class="case-head__index" aria-hidden="true">02</span>
+    <p class="case-eyebrow">Case Study</p>
+    <h1 class="its-title">
+      <span class="its-title__text">Into the Storm</span>
+      <img class="its-title__logo" src="../../assets/img/its-logo-official.webp"
+           width="1600" height="873" alt="" aria-hidden="true">
+    </h1>
+    <p class="case-sub">
+      <em>Into the Storm</em> began as a way to learn game development and grew
+      into a solo-developed roguelite deckbuilder headed toward a commercial
+      release. It is currently in alpha.
+    </p>
+
+    <hr class="rule case-rule">
+
+    <dl class="case-facts">
+      <div class="case-fact"><dt>Role</dt><dd>Design, development, vision</dd></div>
+      <div class="case-fact"><dt>Status</dt><dd><a class="its-status-alpha" href="https://studiogibbles.com/" target="_blank" rel="noopener noreferrer">Alpha</a></dd></div>
+      <div class="case-fact"><dt>Timeline</dt><dd>February 2026–Present</dd></div>
+    </dl>
+  </header>
+
+  <main class="case-body">
+
+    <div class="case-tabs" role="tablist" aria-label="Case study categories">
+      <button type="button" class="case-tab" id="tab-art" role="tab"
+              aria-selected="true" aria-controls="panel-art" data-tab="art">Vision</button>
+      <button type="button" class="case-tab" id="tab-gameplay" role="tab"
+              aria-selected="false" aria-controls="panel-gameplay" tabindex="-1" data-tab="gameplay">Tech</button>
+      <button type="button" class="case-tab" id="tab-feedback" role="tab"
+              aria-selected="false" aria-controls="panel-feedback" tabindex="-1" data-tab="feedback">User Feedback</button>
+    </div>
+
+    <!-- ================= Art Design ================= -->
+    <div class="case-panel" id="panel-art" role="tabpanel" aria-labelledby="tab-art">
+
+      <figure class="its-art-hero" data-reveal>
+        <button type="button" class="its-art-shot its-art-shot--trigger" aria-label="View final signed capsule illustration full size">
+          <picture>
+            <source media="(max-width: 48rem)" srcset="../../assets/img/its-capsule-final-1280.webp">
+            <img src="../../assets/img/its-capsule-final-2560.webp" width="2560" height="1388"
+                 alt="Into the Storm's finished capsule illustration and gold logo: five adventurers gathered beneath a glowing sword and a swirling storm">
+          </picture>
+        </button>
+        <figcaption>Artwork and logo done by
+          <a class="its-link-gold" href="https://www.alejdark.com/#" target="_blank" rel="noopener noreferrer">Alejandro Giraldo</a>.
+        </figcaption>
+      </figure>
+
+      <section class="its-art-scene">
+        <div class="its-art-scene__media its-art-pair" data-reveal>
+          <figure class="its-art-frame">
+            <button type="button" class="its-art-shot its-art-shot--trigger" aria-label="View first composition sketch full size">
+              <img src="../../assets/img/its-art-sketch.webp" alt="Will's pencil sketch of a lone hero facing a distant castle beneath a storm">
+            </button>
+            <figcaption>My first composition sketch</figcaption>
+          </figure>
+          <figure class="its-art-frame">
+            <button type="button" class="its-art-shot its-art-shot--trigger" aria-label="View reference board full size">
+              <img src="../../assets/img/its-art-brief.webp" alt="A mood board of game capsules selected for tone, contrast, typography, and atmosphere">
+            </button>
+            <figcaption>Reference board</figcaption>
+          </figure>
+          <figure class="its-art-frame">
+            <button type="button" class="its-art-shot its-art-shot--trigger" aria-label="View full mood board full size">
+              <img src="../../assets/img/ITS Feedback/Aurillia Mood Board.png" alt="A wider mood board of film and anime posters alongside roguelike deckbuilder capsules that inspired the game">
+            </button>
+            <figcaption>Full mood board</figcaption>
+          </figure>
+          <figure class="its-art-frame">
+            <button type="button" class="its-art-shot its-art-shot--trigger" aria-label="View market research full size">
+              <img src="../../assets/img/ITS Feedback/Aurillia Market Research.png" alt="A grid of other roguelike deckbuilder game capsules surveyed as market research">
+            </button>
+            <figcaption>Market research</figcaption>
+          </figure>
+        </div>
+        <div class="its-art-scene__copy" data-reveal>
+          <h2 class="marker-teal">Instinct Before Image</h2>
+          <p>
+            I started by putting together a 25-page deck: character art,
+            gameplay details, mood boards, and some ideas of my own. Whether
+            it's a piece of art or a professional project, having a clear
+            vision for the finished goal makes collaboration so much easier;
+            it gives everyone a shared vocabulary to work from.
+          </p>
+          <p>
+            The reference board established the contrast, color, and sense of
+            scale; my rough sketch gave that atmosphere its first shape.
+          </p>
+        </div>
+      </section>
+
+      <section class="its-art-scene its-art-scene--flip">
+        <div class="its-art-scene__media its-art-stack" data-reveal>
+          <figure class="its-art-frame">
+            <button type="button" class="its-art-shot its-art-shot--trigger" aria-label="View initial composition options full size">
+              <img src="../../assets/img/its-art-mockups.webp" alt="Three black-and-white capsule compositions labeled A, B, and C">
+            </button>
+            <figcaption>Three initial composition options</figcaption>
+          </figure>
+          <figure class="its-art-frame">
+            <button type="button" class="its-art-shot its-art-shot--trigger" aria-label="View chosen direction full size">
+              <img src="../../assets/img/its-art-proposed.webp" alt="The selected direction combining the central sword composition with the wider party">
+            </button>
+            <figcaption>The direction I decided</figcaption>
+          </figure>
+          <figure class="its-art-frame">
+            <button type="button" class="its-art-shot its-art-shot--trigger" aria-label="View final sketch full size">
+              <img src="../../assets/img/its-art-chosen.webp" alt="The final sketch with the central sword and the full party gathered around it">
+            </button>
+            <figcaption>Final sketch</figcaption>
+          </figure>
+        </div>
+        <div class="its-art-scene__copy" data-reveal>
+          <h2 class="marker-gold">Finding the composition</h2>
+          <p>
+            Alejandro explored three different ways into the image. Rather than
+            choosing one unchanged, I pulled together the strongest ideas:
+            composition C's central sword and heroic focal point, with the wider
+            party presence of composition B.
+          </p>
+          <p>
+            That decision turned the capsule from a portrait of one character
+            into a statement about the whole adventure.
+          </p>
+          <p class="its-tech-proof">
+            A/B tested the three directions amongst friends, family, and
+            colleagues, who voted 18 to 2 (90%) for composition C as the
+            most eye-catching.
+          </p>
+        </div>
+      </section>
+
+      <section class="its-art-scene">
+        <div class="its-art-scene__media its-art-pair" data-reveal>
+          <figure class="its-art-frame">
+            <button type="button" class="its-art-shot its-art-shot--trigger" aria-label="View logo references full size">
+              <img src="../../assets/img/its-art-logo-feedback.webp" alt="Logo references and a rough sketch exploring arcane, musical linework">
+            </button>
+            <figcaption>Logo language</figcaption>
+          </figure>
+          <figure class="its-art-frame">
+            <button type="button" class="its-art-shot its-art-shot--trigger" aria-label="View weapon references full size">
+              <img src="../../assets/img/its-art-feedback-2.webp" alt="Sword-hilt references centered on ornate flower and rose motifs">
+            </button>
+            <figcaption>Weapon language</figcaption>
+          </figure>
+        </div>
+        <div class="its-art-scene__copy" data-reveal>
+          <h2 class="marker-teal">Direction through reference</h2>
+          <p>
+            The feedback became more specific as the identity took shape. For
+            the logo, I referenced thin arcane linework and musical forms rather
+            than prescribing a finished mark. For the sword, I used floral and
+            rose motifs to communicate the kind of ornamentation the world needed.
+          </p>
+          <p>
+            References gave us a shared vocabulary while leaving room for
+            interpretation.
+          </p>
+        </div>
+      </section>
+
+      <section class="its-art-scene its-art-scene--flip">
+        <div class="its-art-scene__media its-art-pair" data-reveal>
+          <figure class="its-art-frame">
+            <button type="button" class="its-art-shot its-art-shot--trigger" aria-label="View ornamentation notes full size">
+              <img src="../../assets/img/ITS Feedback/lines.png" alt="A feedback sheet with arrows calling out ornamental line detail on a ranger's markings and a king's sword hilt, armor, and belt">
+            </button>
+            <figcaption>Ornamentation notes</figcaption>
+          </figure>
+          <figure class="its-art-frame">
+            <button type="button" class="its-art-shot its-art-shot--trigger" aria-label="View visual feedback notes full size">
+              <img src="../../assets/img/its-art-feedback-1.webp" alt="A rough Photoshop edit marking character and costume details on the color artwork">
+            </button>
+            <figcaption>My visual notes</figcaption>
+          </figure>
+        </div>
+        <div class="its-art-scene__copy" data-reveal>
+          <h2 class="marker-gold">Precise and Concise Feedback</h2>
+          <p>
+            I used rough visual edits when words alone would have been slower or
+            less precise. The goal was not to redraw Alejandro's work, but to
+            clarify hierarchy, character details, and where the image needed
+            another pass.
+          </p>
+          <p>
+            Each round moved from broad composition toward smaller decisions
+            without losing the energy of the original concept.
+          </p>
+        </div>
+      </section>
+
+      <section class="its-art-finale" data-reveal>
+        <div class="its-art-finale__copy">
+          <h2 class="marker-teal">The finished identity</h2>
+          <p>
+            The finished image gave <em>Into the Storm</em> a striking visual
+            identity, surpassing anything I had in mind for the original
+            vision: a battered group of heroes facing an insurmountable,
+            eternal storm, beneath a beautifully ornate wordmark that finally
+            gave the story its name.
+          </p>
+        </div>
+
+        <figure class="its-compare">
+          <div class="its-compare__frame">
+            <div class="its-compare__layer its-compare__layer--before">
+              <img class="its-compare__img"
+                   src="../../assets/img/its-capsule-final-2560.webp"
+                   alt="The final signed Into the Storm capsule illustration and gold logo">
+            </div>
+            <div class="its-compare__layer its-compare__layer--after">
+              <img class="its-compare__img its-compare__img--sketch"
+                   src="../../assets/img/its-art-proposed-compare.webp"
+                   alt="The selected direction combining the central sword composition with the wider party">
+            </div>
+            <input type="range" class="its-compare__range" min="0" max="100" value="58"
+                   aria-label="Drag to compare the chosen direction sketch against the finished capsule art">
+            <div class="its-compare__handle" aria-hidden="true">
+              <span class="its-compare__grip">↔</span>
+            </div>
+          </div>
+        </figure>
+      </section>
+
+      <button type="button" class="case-panel-next" data-next-tab="tab-gameplay">
+        <span class="micro">Next section</span>
+        <span>Tech</span>
+        <span aria-hidden="true">→</span>
+      </button>
+
+    </div>
+
+    <!-- ================= Tech ================= -->
+    <div class="case-panel" id="panel-gameplay" role="tabpanel" aria-labelledby="tab-gameplay" hidden>
+
+      <section class="its-tech-hero">
+        <div class="its-tech-hero__copy" data-reveal>
+          <h2 class="marker-teal">The Foundation</h2>
+          <p>
+            Earlier this year I stumbled upon Slay The Robot, an open source
+            framework someone had built and released for free, meant to give
+            new developers a template for a roguelike deckbuilder in Godot. I'd
+            taken a few computer science courses in college and tinkered with
+            programming and modding growing up, but nothing close to the scale
+            of a full video game. Opening that repo and seeing a working combat
+            loop, a card system, an action pipeline, all of it readable and
+            modifiable, was the thing that convinced me that game development
+            wasn't as far out of reach as I'd always assumed.
+          </p>
+          <p>
+            Over the past year I've rewritten nearly every system: the card and
+            action architecture, the enemy behavior model, status effects,
+            saving, the UI that reads all of it. What's left of the original
+            scaffolding is mostly the idea that this was possible at all.
+          </p>
+        </div>
+        <figure class="its-tech-hero__media its-art-frame" data-reveal>
+          <button type="button" class="its-art-shot its-art-shot--trigger" aria-label="View early gameplay screenshot full size"
+                  data-lightbox-caption="An early build of Into the Storm, not long after the first commit.">
+            <img src="../../assets/img/ITS Feedback/1st game screenshot.png" width="500" height="680"
+                 alt="An early screenshot of Into the Storm from the game's first build">
+          </button>
+        </figure>
+      </section>
+
+      <section class="its-art-scene">
+        <div class="its-art-scene__media its-art-pair" data-reveal>
+          <figure class="its-art-frame">
+            <button type="button" class="its-art-shot its-art-shot--trigger" aria-label="View minion enemy code full size"
+                    data-lightbox-caption="Raw GDScript defining a minion enemy: hardcoded stats and a nested dictionary of attack states.">
+              <img src="../../assets/img/its-tech-enemy-code.webp" width="793" height="1024"
+                   alt="Raw GDScript defining a minion enemy: hardcoded stats and a nested dictionary of attack states">
+            </button>
+            <figcaption>What defining a single minion enemy looked like before.</figcaption>
+          </figure>
+          <figure class="its-art-frame">
+            <button type="button" class="its-art-shot its-art-shot--trigger" aria-label="View card code full size"
+                    data-lightbox-caption="Raw GDScript defining a card: hardcoded strings and nested dictionaries for upgrade tiers and actions.">
+              <img src="../../assets/img/its-tech-card-code.webp" width="1656" height="1300"
+                   alt="Raw GDScript defining a card: hardcoded strings and nested dictionaries for upgrade tiers and actions">
+            </button>
+            <figcaption>The same problem, for cards. Every upgrade tier and action had to be hand-typed into the dictionary correctly, or the card silently failed.</figcaption>
+          </figure>
+        </div>
+        <div class="its-art-scene__copy" data-reveal>
+          <h2 class="marker-gold">The part that should have been fun</h2>
+          <p>
+            Enemy design and card design are supposed to be the most creative
+            part of building a game like this. Tuning a boss's attack
+            pattern, deciding what a new card says and does, that's the
+            actual game design. Instead, for most of the first several
+            months, it was the work I found myself avoiding.
+          </p>
+          <p>
+            Every card and enemy lived as a block of raw GDScript: hardcoded
+            strings, nested dictionaries, action definitions spelled out by
+            hand. Changing one number meant finding it inside a wall of code
+            that looked like this.
+          </p>
+          <p>
+            Nothing here was unreasonable on the framework's part. It's
+            flexible by design and it got me moving fast in the beginning.
+            But a year in, with dozens of enemies and a growing card pool,
+            this format was actively working against the part of development
+            I cared about most. I'd sit down to balance a fight and spend the
+            first twenty minutes just finding the right bracket.
+          </p>
+        </div>
+      </section>
+
+      <section class="its-art-scene its-art-scene--flip">
+        <div class="its-art-scene__media" data-reveal>
+          <figure class="its-art-frame">
+            <button type="button" class="its-art-shot its-art-shot--trigger" aria-label="View the Card Editor full size"
+                    data-lightbox-caption="The Card Editor. A live preview renders on the left as I edit values on the right, so I always know exactly what a change will look like on the actual card.">
+              <img src="../../assets/img/its-tech-card-editor.webp" width="1260" height="980"
+                   alt="The Card Editor: a live card preview on the left next to editable fields for color, type, rarity, cost, description, and on-play actions on the right">
+            </button>
+            <figcaption>The Card Editor. A live preview renders on the left as I edit values on the right, so I always know exactly what a change will look like on the actual card.</figcaption>
+          </figure>
+        </div>
+        <div class="its-art-scene__copy" data-reveal>
+          <h2 class="marker-teal">Building the tool to do the job</h2>
+          <p>
+            Once I understood why I was avoiding it, the fix became obvious:
+            I didn't need a better framework, I needed a better interface
+            between me and my own data.
+          </p>
+          <p>
+            I converted every card, enemy, and artifact into Godot's native
+            <code>.tres</code> resource format, which let me define exactly
+            the fields I actually needed instead of the ones the template
+            shipped with. Then I built custom in-editor tools on top of that:
+            a Card Editor and an Enemy Editor, each shaped around how I
+            actually work rather than how a general purpose framework has to
+            work for everyone.
+          </p>
+        </div>
+      </section>
+
+      <section class="its-art-scene its-art-scene--tight">
+        <div class="its-art-scene__media" data-reveal>
+          <figure class="its-art-frame">
+            <button type="button" class="its-art-shot its-art-shot--trigger" aria-label="View enemy attack state machine full size"
+                    data-lightbox-caption="The Enemy Editor's attack-state machine, listing each state's damage, debuffs, and possible follow-up attacks.">
+              <img src="../../assets/img/its-tech-enemy-editor.webp" width="1127" height="1637"
+                   alt="The Enemy Editor's attack-state machine, listing each state's damage, debuffs, and possible follow-up attacks">
+            </button>
+            <figcaption>Enemy attack patterns as an editable state machine. Each state's damage, debuffs, and possible follow-up attacks are visible and adjustable in one place, instead of buried in a dictionary.</figcaption>
+          </figure>
+        </div>
+        <div class="its-art-scene__copy" data-reveal>
+          <p>
+            Balancing a fight now takes minutes instead of a
+            search-and-replace expedition. Adding a card variant means
+            filling out fields, not writing correct GDScript syntax from
+            memory. More importantly, the part of the job I'd been avoiding
+            became the part I look forward to again.
+          </p>
+          <p class="its-tech-proof">
+            Ten minutes instead of an afternoon adds up. It's a big part of
+            why Act 1 is finally close.
+          </p>
+        </div>
+      </section>
+
+      <button type="button" class="case-panel-next" data-next-tab="tab-feedback">
+        <span class="micro">Next section</span>
+        <span>User Feedback</span>
+        <span aria-hidden="true">→</span>
+      </button>
+    </div>
+
+    <!-- ================= User Feedback ================= -->
+    <div class="case-panel" id="panel-feedback" role="tabpanel" aria-labelledby="tab-feedback" hidden>
+
+      <div class="its-feedback-top" data-reveal>
+        <figure>
+          <button type="button" class="its-feedback-shot its-feedback-shot--trigger" aria-label="View feedback form full size"
+                  data-lightbox-caption="The in-game feedback form. Players can categorize a report and describe what happened without leaving their session.">
+            <img src="../../assets/img/ITS Feedback/its feedback form.png" width="708" height="413"
+                 alt="Into the Storm's in-game Send Feedback overlay, showing Bug, Confusing, Idea, and Other categories above a text field">
+          </button>
+          <figcaption>Feedback is always one key away, so the moment stays attached to the report.</figcaption>
+        </figure>
+        <figure>
+          <button type="button" class="its-feedback-shot its-feedback-shot--trigger" aria-label="View Discord bug report full size"
+                  data-lightbox-caption="A bug report arriving in the playtest Discord channel with the exact combat state attached.">
+            <img src="../../assets/img/ITS Feedback/Screenshot 2026-08-19 173708.png" width="767" height="829"
+                 alt="Discord playtest feedback message showing a combat screenshot and a bug report about cards becoming stuck at the bottom of the screen">
+          </button>
+          <figcaption>Feedback lands in the playtest Discord channel with the exact combat state attached.</figcaption>
+        </figure>
+      </div>
+
+      <div class="its-feedback-intro" data-reveal>
+        <div class="its-feedback-intro__col">
+          <h2 class="marker-teal">Frictionless Feedback</h2>
+          <p>
+            The most useful playtest feedback happens at the exact moment a
+            player notices something feels wrong. Asking them to stop, take a
+            screenshot, switch apps, and reconstruct the moment later
+            interrupts the playtesting experience and hinders the feedback
+            collection process. I built feedback directly into
+            <em>Into the Storm</em> so bugs, confusion, ideas, and general
+            notes could be captured without leaving the game.
+          </p>
+          <p>
+            Submitting a report immediately captures a screenshot of the
+            current game state, logs the surrounding session data, and writes
+            the report straight to Supabase. The screenshot and note also get
+            posted directly to the playtest feedback channel in the
+            <em>Into the Storm</em> Discord server.
+          </p>
+        </div>
+
+        <div class="its-feedback-intro__col">
+          <h2 class="marker-gold">Transparent Iteration</h2>
+          <p>
+            The triage system is simple: a ☑️ when a bug is fixed, a
+            😵‍💫 when I have no idea what the issue is, and a 👀 when an
+            idea intrigues me. The channel started as a lightweight
+            bug tracker for myself alone, but once I let a few trusted
+            playtesters in for visibility, it was immediately clear that
+            watching me actually read and react to every report overnight
+            increased how much feedback came in.
+          </p>
+          <p>
+            I've kept the channel open ever since. Reports keep climbing, and
+            I now regularly see 👀 reactions and idea discussions happening
+            among playtesters before I've even had a chance to review the
+            report myself.
+          </p>
+        </div>
+      </div>
+
+      <div class="its-feedback-flow" data-reveal aria-label="Feedback routing from an in-game form to Discord, Supabase, and a local fallback log">
+        <div class="its-feedback-flow__step">
+          <span class="its-feedback-flow__num">01</span>
+          <h3>In-game form</h3>
+          <p>Game state information, screenshot, note, and tester metadata is collected whenever the form is submitted.</p>
+        </div>
+        <div class="its-feedback-flow__step">
+          <span class="its-feedback-flow__num">02</span>
+          <h3>Context captured</h3>
+          <p>Feedback immediately appears in a readable and easy location, for instant visibility.</p>
+        </div>
+        <ol class="its-feedback-flow__outputs">
+          <li><b>Discord</b><span>Accountability and engagement driver</span></li>
+          <li><b>Supabase</b><span>Gameplay analytics and tester metadata attached to each note</span></li>
+          <li><b>Local fallback</b><span>Log and image are saved immediately on device and can be recovered manually to triage game-breaking crashes.</span></li>
+        </ol>
+      </div>
+
+      <section class="its-feedback-scene">
+        <div class="its-feedback-scene__media its-feedback-clarity" data-reveal>
+          <figure class="its-feedback-clarity__report">
+            <button type="button" class="its-feedback-shot its-feedback-shot--trigger" aria-label="View card-ownership feedback full size"
+                    data-lightbox-caption="A player calling out that card borders should better reflect the character they represent.">
+              <img src="../../assets/img/ITS Feedback/Color of cards.png" width="764" height="852"
+                   alt="Discord feedback report suggesting that card borders should reflect the character they represent">
+            </button>
+            <figcaption>Playtest report</figcaption>
+          </figure>
+          <figure class="its-feedback-clarity__result">
+            <button type="button" class="its-feedback-shot its-feedback-shot--trigger" aria-label="View card clarity overhaul full size"
+                    data-lightbox-caption="The card clarity overhaul: character-colour signals, glow, and a highlighted owner make card ownership legible at a glance.">
+              <img src="../../assets/img/ITS Feedback/Card Clarity Overhaul.png" width="1584" height="1056"
+                   alt="Into the Storm combat screen after the card clarity overhaul, with character-colour card signals and a highlighted associated hero">
+            </button>
+            <figcaption>Card clarity overhaul</figcaption>
+          </figure>
+        </div>
+        <div class="its-feedback-scene__copy" data-reveal>
+          <h2 class="marker-teal">Whose turn is it anyway?</h2>
+          <p>
+            One recurring point of confusion was card ownership: whose card is
+            this, exactly? Each character's cards already used a distinct
+            color, but playtesters still routinely struggled to tell whose card
+            they were holding at a glance. I tried several ways to make
+            ownership clearer myself, but it took a single feedback report
+            suggesting an obvious-in-retrospect fix, a colored border on each
+            card, to actually solve it.
+          </p>
+          <p>
+            I ran with that immediately: character-colored glow and a clear
+            highlight on the card's associated hero. Every blind playtest
+            since has confirmed it worked.
+          </p>
+        </div>
+      </section>
+
+      <section class="its-feedback-scene its-feedback-scene--flip">
+        <div class="its-feedback-scene__media its-feedback-analytics" data-reveal>
+          <figure>
+            <button type="button" class="its-feedback-shot its-feedback-shot--trigger" aria-label="View combat damage analytics full size"
+                    data-lightbox-caption="Combat damage statistics surfaced from the structured event data.">
+              <img src="../../assets/img/ITS Feedback/Screenshot 2026-08-19 173842.png" width="820" height="581"
+                   alt="Analytics dashboard chart titled Combat Damage Stats, comparing average damage taken across encounters">
+            </button>
+            <figcaption>Combat damage by encounter</figcaption>
+          </figure>
+          <figure>
+            <button type="button" class="its-feedback-shot its-feedback-shot--trigger" aria-label="View death rate analytics full size"
+                    data-lightbox-caption="Death-rate data used alongside player reports to identify encounters worth investigating.">
+              <img src="../../assets/img/ITS Feedback/Screenshot 2026-08-19 174006.png" width="760" height="403"
+                   alt="Analytics dashboard bar chart titled Death Rate 2, comparing death rates across encounters">
+            </button>
+            <figcaption>Death rate by encounter</figcaption>
+          </figure>
+        </div>
+        <div class="its-feedback-scene__copy" data-reveal>
+          <h2 class="marker-gold">Data driven design</h2>
+          <p>
+            The single most common feedback was game balance: runs felt too
+            difficult, players were dying too fast, not dealing enough damage,
+            not seeing good cards. It was valuable to hear, but as a solo
+            developer, tuning damage values, health totals, and card costs was
+            mostly guesswork. None of it was grounded in real data.
+          </p>
+          <p>
+            I didn't know exactly how to fix that until I found
+            <a class="its-link" href="https://www.youtube.com/watch?v=7rqfbvnO_H0&t=551s" target="_blank" rel="noopener noreferrer">this talk</a>
+            from one of the Slay the Spire devs on their metrics-driven design
+            and balance approach. Given the scope and encounter diversity I
+            already had planned, it was immediately obvious that I needed to
+            borrow that same strategy and let analytics guide me towards a
+            balanced game.
+          </p>
+          <p>
+            Feedback is only as useful as the context around it, so I built a
+            custom analytics integration: every report is tied to a tester,
+            session, run, app version, platform, build type, act, and floor,
+            among a plethora of other datapoints. A comment about an
+            encounter, card, or economy decision can now be read alongside
+            what actually happened in that run.
+          </p>
+          <p>
+            Without this shift, I'd still be blindly tuning numbers by
+            instinct instead of letting the data drive balancing decisions,
+            and let the game design instinct be guided by the analytics.
+          </p>
+        </div>
+      </section>
+
+      <aside class="its-feedback-disclosure">
+        <h2>Built for real playtests</h2>
+        <p>
+          Client-generated UUIDs connect feedback, sessions, runs, and gameplay
+          events. Separate asynchronous request streams, retry backoff, and both
+          client and server timestamps keep analytics work from interrupting play.
+          Sessions and runs are spooled locally for recovery; an individual
+          feedback report that cannot reach Supabase remains in its local log,
+          but must be resent by the tester rather than synchronizing itself later.
+        </p>
+      </aside>
+    </div>
+
+    <p class="case-note">
+      Development continues in <a class="its-status-alpha" href="https://studiogibbles.com/" target="_blank" rel="noopener noreferrer">Alpha</a>.
+    </p>
+
+  </main>
+</div>
+
+<footer class="case-foot">
+  <a class="case-next" href="../bevfantasy/" data-prefetch
+     style="--next-accent: var(--bev);">
+    <div>
+      <p class="micro case-next__label">Next project</p>
+      <p class="case-next__name">Bev Fantasy</p>
+    </div>
+    <span class="case-next__arrow" aria-hidden="true">→</span>
+  </a>
+
+  <nav class="contact" aria-label="Contact">
+    <button class="contact__copy" type="button"
+            data-copy="william.dooling@outlook.com" data-copy-status="foot-status">
+      <span class="contact__copy-label">Email</span>
+      <span class="contact__copy-done" data-copy-done aria-hidden="true">Copied</span>
+    </button>
+    <a href="https://www.linkedin.com/in/wgd/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a href="../../about/" data-prefetch>About</a>
+    <p class="contact__status" id="foot-status" role="status" aria-live="polite"></p>
+  </nav>
+</footer>
+
+<div class="lightbox" aria-hidden="true">
+  <div class="lightbox__backdrop" data-lightbox-close></div>
+  <div class="lightbox__panel" role="dialog" aria-modal="true" aria-label="Screenshot, full size">
+    <button type="button" class="lightbox__close" data-lightbox-close aria-label="Close">
+      <span aria-hidden="true">&times;</span>
+    </button>
+    <button type="button" class="lightbox__nav lightbox__nav--prev" aria-label="Previous">
+      <span aria-hidden="true">&#8249;</span>
+    </button>
+    <div class="lightbox__stage">
+      <img class="lightbox__img" src="" alt="">
+    </div>
+    <p class="lightbox__caption"></p>
+    <button type="button" class="lightbox__nav lightbox__nav--next" aria-label="Next">
+      <span aria-hidden="true">&#8250;</span>
+    </button>
+  </div>
+</div>
+
+<script src="../../assets/main.js?v=a26"></script>
+</body>
+</html>
