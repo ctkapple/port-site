@@ -3,10 +3,14 @@
 <head>
 <meta charset="utf-8">
 <script>
-  // GitHub Pages resolves paths case-sensitively. Keep shared archive links intact.
-  if (/^\/family(?:\/(?:index\.html)?)?$/i.test(location.pathname) &&
-      location.pathname !== '/Family/') {
-    location.replace('/Family/' + location.search + location.hash);
+  // GitHub Pages resolves paths case-sensitively. Send any letter case to the
+  // archive: correct the folder first, then try the rest in lowercase.
+  {
+    const [, folder, rest] = location.pathname.match(/^\/(family)(?:\/(.*))?$/i) || [];
+    if (folder) {
+      const path = '/Family/' + (folder === 'Family' ? (rest || '').toLowerCase() : rest || '');
+      if (path !== location.pathname) location.replace(path + location.search + location.hash);
+    }
   }
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
